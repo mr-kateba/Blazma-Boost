@@ -23,6 +23,31 @@ jobs:
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       SYNC_BRANCH: upstream-sync
+      # WinUtil files that don't belong in Nakhla Boost (ChrisTitus sponsor/owners/signing, the English
+      # docs site, agent instruction files, upstream issue/PR housekeeping). They are removed again after
+      # every merge, so the sync never brings them back. pester/fork-cleanup.Tests.ps1 checks the same list.
+      DROP: >-
+        .github/FUNDING.yml
+        .github/CODEOWNERS
+        .github/READMEITALIAN.md
+        .github/CONTRIBUTING.md
+        .github/CODE_OF_CONDUCT.md
+        .github/SECURITY.md
+        .github/ISSUE_TEMPLATE
+        .github/DISCUSSION_TEMPLATE
+        .github/PULL_REQUEST_TEMPLATE.md
+        .github/release-drafter.yml
+        .github/workflows/triage-tools.yaml
+        .github/workflows/close-discussion-on-pr.yaml
+        .github/workflows/label-pr.yaml
+        pester/triage-tools.Tests.ps1
+        sign.bat
+        docs
+        AGENTS.md
+        SPEC.md
+        tools/devdocs-generator.md
+        tools/devdocs-generator.ps1
+        tools/title-screen
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v7
@@ -44,8 +69,17 @@ jobs:
             exit 0
           fi
 
+          drop_upstream_only() {
+            # shellcheck disable=SC2086
+            git rm -r -q --ignore-unmatch -- $DROP
+          }
+
           git checkout -B "$SYNC_BRANCH"
           if git merge upstream/main --no-edit -m "Merge WinUtil upstream changes"; then
+            drop_upstream_only
+            if ! git diff --cached --quiet; then
+              git commit -q -m "Keep WinUtil-only files out of Nakhla Boost"
+            fi
             echo "result=merged" >> "$GITHUB_OUTPUT"
             exit 0
           fi
@@ -60,6 +94,8 @@ jobs:
               git add -- "$file"
             fi
           done
+          # upstream edits to files the fork removed conflict as modify/delete: keep them removed
+          drop_upstream_only
           git diff --name-only --diff-filter=U > conflicts.txt
           if [ ! -s conflicts.txt ]; then
             git commit --no-edit

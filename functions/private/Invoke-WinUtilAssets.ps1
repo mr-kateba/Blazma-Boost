@@ -37,20 +37,22 @@ function Invoke-WinUtilAssets {
 
   switch ($type) {
       'logo' {
-          # Blazma Boost logo: an orange hexagon with a white lightning bolt
-          $hexagon = New-Object Windows.Shapes.Path
-          $hexagon.Data = [Windows.Media.Geometry]::Parse("M 50,3 L 91,26.5 L 91,73.5 L 50,97 L 9,73.5 L 9,26.5 Z")
-          $hexagon.Fill = [Windows.Media.LinearGradientBrush]::new(
-              [Windows.Media.Color][Windows.Media.ColorConverter]::ConvertFromString("#FFB300"),
-              [Windows.Media.Color][Windows.Media.ColorConverter]::ConvertFromString("#FF3D00"),
-              [double]90)
+          # Nakhla Boost logo: an ink double chevron on a yellow square
+          $square = New-Object Windows.Shapes.Rectangle
+          $square.Width = 100
+          $square.Height = 100
+          $square.Fill = [System.Windows.Media.BrushConverter]::new().ConvertFromString("#F5C518")
 
-          $bolt = New-Object Windows.Shapes.Path
-          $bolt.Data = [Windows.Media.Geometry]::Parse("M 57,14 L 27,55 L 46,55 L 40,86 L 73,43 L 54,43 L 61,14 Z")
-          $bolt.Fill = [Windows.Media.Brushes]::White
+          $chevrons = New-Object Windows.Shapes.Path
+          $chevrons.Data = [Windows.Media.Geometry]::Parse("M 27,52 L 50,29 L 73,52 M 27,75 L 50,52 L 73,75")
+          $chevrons.Stroke = [System.Windows.Media.BrushConverter]::new().ConvertFromString("#0B0B0C")
+          $chevrons.StrokeThickness = 8.5
+          $chevrons.StrokeStartLineCap = 'Square'
+          $chevrons.StrokeEndLineCap = 'Square'
+          $chevrons.FlowDirection = 'LeftToRight'
 
-          $canvas.Children.Add($hexagon) | Out-Null
-          $canvas.Children.Add($bolt) | Out-Null
+          $canvas.Children.Add($square) | Out-Null
+          $canvas.Children.Add($chevrons) | Out-Null
       }
       'checkmark' {
           $canvas.Width = 512
@@ -64,7 +66,7 @@ function Invoke-WinUtilAssets {
           $circlePathData = "M 1.27,0 A 1.27,1.27 0 1,0 1.27,2.54 A 1.27,1.27 0 1,0 1.27,0"
           $circlePath = New-Object Windows.Shapes.Path
           $circlePath.Data = [Windows.Media.Geometry]::Parse($circlePathData)
-          $circlePath.Fill = [System.Windows.Media.BrushConverter]::new().ConvertFromString("#39ba00")
+          $circlePath.Fill = [System.Windows.Media.BrushConverter]::new().ConvertFromString("#4CC38A")
 
           # Define the checkmark path
           $checkmarkPathData = "M 0.873 1.89 L 0.41 1.391 A 0.17 0.17 0 0 1 0.418 1.151 A 0.17 0.17 0 0 1 0.658 1.16 L 1.016 1.543 L 1.583 1.013 A 0.17 0.17 0 0 1 1.599 1 L 1.865 0.751 A 0.17 0.17 0 0 1 2.105 0.759 A 0.17 0.17 0 0 1 2.097 0.999 L 1.282 1.759 L 0.999 2.022 L 0.874 1.888 Z"
@@ -89,7 +91,7 @@ function Invoke-WinUtilAssets {
           $circlePathData = "M 256,0 A 256,256 0 1,0 256,512 A 256,256 0 1,0 256,0"
           $circlePath = New-Object Windows.Shapes.Path
           $circlePath.Data = [Windows.Media.Geometry]::Parse($circlePathData)
-          $circlePath.Fill = [System.Windows.Media.BrushConverter]::new().ConvertFromString("#f41b43")
+          $circlePath.Fill = [System.Windows.Media.BrushConverter]::new().ConvertFromString("#FF5A4E")
 
           # Define the exclamation mark path
           $exclamationPathData = "M 256 307.2 A 35.89 35.89 0 0 1 220.14 272.74 L 215.41 153.3 A 35.89 35.89 0 0 1 251.27 116 H 260.73 A 35.89 35.89 0 0 1 296.59 153.3 L 291.86 272.74 A 35.89 35.89 0 0 1 256 307.2 Z"

@@ -1,4 +1,4 @@
-# Runs the newest tagged build of Blazma Boost
+# Runs the newest tagged build of Nakhla Boost
 
 $latestTag = (Invoke-RestMethod https://api.github.com/repos/mr-kateba/Blazma-Boost/tags).Name | Select-Object -First 1
 $uri = "https://github.com/mr-kateba/Blazma-Boost/releases/download/$latestTag/winutil.ps1"

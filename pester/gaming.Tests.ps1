@@ -1,5 +1,5 @@
 #===========================================================================
-# Tests - Blazma Boost gaming features
+# Tests - Nakhla Boost gaming features
 #===========================================================================
 
 BeforeAll {
@@ -58,11 +58,11 @@ Describe "Registry backup" {
     }
 
     It "records a missing value as <RemoveEntry> and hands it back once" {
-        Save-WinUtilRegistryBackup -Tweak "WPFTweaksExample" -Path "HKLM:\Software\BlazmaBoostMissing" -Name "Value"
+        Save-WinUtilRegistryBackup -Tweak "WPFTweaksExample" -Path "HKLM:\Software\NakhlaBoostMissing" -Name "Value"
 
-        Get-WinUtilRegistryBackup -Tweak "WPFTweaksExample" -Path "HKLM:\Software\BlazmaBoostMissing" -Name "Value" -Remove |
+        Get-WinUtilRegistryBackup -Tweak "WPFTweaksExample" -Path "HKLM:\Software\NakhlaBoostMissing" -Name "Value" -Remove |
             Should -Be "<RemoveEntry>"
-        Get-WinUtilRegistryBackup -Tweak "WPFTweaksExample" -Path "HKLM:\Software\BlazmaBoostMissing" -Name "Value" |
+        Get-WinUtilRegistryBackup -Tweak "WPFTweaksExample" -Path "HKLM:\Software\NakhlaBoostMissing" -Name "Value" |
             Should -BeNullOrEmpty
     }
 
@@ -176,7 +176,7 @@ Describe "Start-WinUtilUpdateCheck" {
         Mock Invoke-RestMethod { [pscustomobject]@{ tag_name = "26.10.01" } }
         Start-WinUtilUpdateCheck
 
-        $script:sync.WPFUpdateBannerText.Text | Should -Be "A new version of Blazma Boost is available: 26.10.01"
+        $script:sync.WPFUpdateBannerText.Text | Should -Be "A new version of Nakhla Boost is available: 26.10.01"
         "$($script:sync.WPFUpdateBanner.Visibility)" | Should -Be "Visible"
     }
 

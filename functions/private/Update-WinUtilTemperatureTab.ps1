@@ -15,7 +15,7 @@ function Update-WinUtilTemperatureTab {
             return
         }
         $converter = [System.Windows.Media.BrushConverter]::new()
-        $colors = @{ Good = "#4CAF50"; Warm = "#FF9800"; Hot = "#F44336" }
+        $colors = @{ Good = "#4CC38A"; Warm = "#FF9F1A"; Hot = "#FF5A4E" }
 
         foreach ($part in @("Gpu", "Cpu", "Ram")) {
             $level = $Reading."${part}Level"

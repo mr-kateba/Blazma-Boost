@@ -1,7 +1,7 @@
 function Start-WinUtilUpdateCheck {
     <#
     .SYNOPSIS
-        Shows the update banner when a newer Blazma Boost release exists
+        Shows the update banner when a newer Nakhla Boost release exists
 
     .DESCRIPTION
         Asks the GitHub API for the latest release on the worker pool, so a slow or missing
@@ -25,7 +25,7 @@ function Start-WinUtilUpdateCheck {
 
         Write-WinUtilLog -Component "Update" -Message "A newer release is available: $($latest.tag_name) (running $($sync.version))"
         Invoke-WPFUIThread -Async -Parameters @{
-            Text = (Get-WinUtilText -Key "UpdateAvailable" -Default "A new version of Blazma Boost is available: {0}") -f $latest.tag_name
+            Text = (Get-WinUtilText -Key "UpdateAvailable" -Default "A new version of Nakhla Boost is available: {0}") -f $latest.tag_name
         } -ScriptBlock {
             param($Text)
             $sync.WPFUpdateBannerText.Text = $Text

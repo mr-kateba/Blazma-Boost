@@ -1,7 +1,7 @@
 function Start-WinUtilSelfUpdate {
     <#
     .SYNOPSIS
-        Replaces the running Blazma Boost with the latest release
+        Replaces the running Nakhla Boost with the latest release
 
     .DESCRIPTION
         Opens the latest release in a new Windows PowerShell window, the same way the one-line
@@ -15,7 +15,7 @@ function Start-WinUtilSelfUpdate {
         return
     }
 
-    $answer = Show-WinUtilMessage -Message "Blazma Boost will close and open the new version. Continue?" -Button "YesNo" -Icon "Question"
+    $answer = Show-WinUtilMessage -Message "Nakhla Boost will close and open the new version. Continue?" -Button "YesNo" -Icon "Question"
     if ("$answer" -ne "Yes") {
         return
     }

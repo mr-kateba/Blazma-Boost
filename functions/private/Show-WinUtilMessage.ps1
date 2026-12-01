@@ -13,7 +13,7 @@ function Show-WinUtilMessage {
     #>
     param (
         [string]$Message,
-        [string]$Title = "Blazma Boost",
+        [string]$Title = "Nakhla Boost",
         $Button = "OK",
         $Icon = "Information"
     )
