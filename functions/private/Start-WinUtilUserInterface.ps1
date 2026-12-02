@@ -267,6 +267,13 @@ function Start-WinUtilUserInterface {
     })
 
     $sync["Form"].Add_ContentRendered({
+        # Close the Nakhla start-up window (a plain delegate: it lives on another thread).
+        $splash = $sync.NakhlaSplash
+        if ($splash -and -not $splash.Closed) {
+            $splash.Closed = $true
+            if ($splash.Window) { [void]$splash.Window.Dispatcher.BeginInvoke([Delegate]::CreateDelegate([Action], $splash.Window, 'Close')) }
+            $sync.Form.Activate() | Out-Null
+        }
         # Load the Windows Forms assembly
         Add-Type -AssemblyName System.Windows.Forms
         $primaryScreen = [System.Windows.Forms.Screen]::PrimaryScreen
@@ -535,6 +542,7 @@ Based on     : <a href="https://github.com/ChrisTitusTech/winutil">WinUtil</a> b
     }) | Out-Null
 
     $sync["Form"].ShowDialog() | Out-Null
+    if ($sync.NakhlaSplash -and $sync.NakhlaSplash.Window -and -not $sync.NakhlaSplash.Closed) { $sync.NakhlaSplash.Closed = $true; [void]$sync.NakhlaSplash.Window.Dispatcher.BeginInvoke([Delegate]::CreateDelegate([Action], $sync.NakhlaSplash.Window, 'Close')) }
 
     # ShowDialog returns once the window is gone; stop the dispatcher so this runspace can close
     [System.Windows.Threading.Dispatcher]::CurrentDispatcher.InvokeShutdown()
