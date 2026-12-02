@@ -226,6 +226,9 @@ function Start-NakhlaSplash {
             # Tests show it off-screen.
             if ($env:NAKHLA_SPLASH_OFFSCREEN) { $w.WindowStartupLocation = 'Manual'; $w.Left = -32000; $w.Top = -32000; $w.ShowInTaskbar = $false; $w.ShowActivated = $false }
             if ($sp.Closed) { return }
+            # Never left behind: it closes itself if the tool never opens.
+            $t = New-Object Windows.Threading.DispatcherTimer; $t.Interval = [TimeSpan]::FromSeconds(90)
+            $t.Add_Tick({ $t.Stop(); $w.Close() }); $t.Start()
             try { [void]$w.ShowDialog() } catch { }
         })
         $sp.PS = $ps; $sp.Async = $ps.BeginInvoke()
@@ -335,7 +338,6 @@ $sync = [Hashtable]::Synchronized(@{})
 # The start-up window, also when started from an administrator console; the interface closes it.
 if (-not $Config -and -not $Preset -and -not $env:WINUTIL_HEADLESS_CHILD -and -not $global:NakhlaSplash) { $global:NakhlaSplash = Start-NakhlaSplash 'Nakhla Boost' }
 $sync.NakhlaSplash = $global:NakhlaSplash
-trap { Close-NakhlaSplash $global:NakhlaSplash; if ($env:NAKHLA_HEADLESS -and -not $global:NakhlaErrorShown) { $global:NakhlaErrorShown = $true; Show-NakhlaError 'Nakhla Boost' ($_ | Out-String) }; break }
 $sync.version = "#{replaceme}"
 $sync.IsLocalCompile = "#{islocalcompile}" -eq "true"
 $sync.configs = @{}
