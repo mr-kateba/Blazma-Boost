@@ -43,7 +43,7 @@ function Show-CustomDialog {
     The Foreground Color for Buttons in dialog window.
 
     .PARAMETER ShadowColor
-    The Color used when creating the Drop-down Shadow effect for dialog window.
+    Kept for compatibility; the dialog no longer draws a shadow.
 
     .PARAMETER LogoColor
     The Color of WinUtil Text found next to WinUtil's Logo inside dialog window.
@@ -112,21 +112,11 @@ function Show-CustomDialog {
     $dialog.FontFamily = $FontFamily
     $dialog.FontSize = $FontSize
 
-    # Create a Border for the green edge with rounded corners
+    # Flat panel: 1px edge, 4px corners, no shadow
     $border = New-Object Windows.Controls.Border
     $border.BorderBrush = $BorderColor
-    $border.BorderThickness = New-Object Windows.Thickness(1)  # Adjust border thickness as needed
-    $border.CornerRadius = New-Object Windows.CornerRadius(10)  # Adjust the radius for rounded corners
-
-    # Create a drop shadow effect
-    $dropShadow = New-Object Windows.Media.Effects.DropShadowEffect
-    $dropShadow.Color = $shadowColor
-    $dropShadow.Direction = 270
-    $dropShadow.ShadowDepth = 5
-    $dropShadow.BlurRadius = 10
-
-    # Apply drop shadow effect to the border
-    $dialog.Effect = $dropShadow
+    $border.BorderThickness = New-Object Windows.Thickness(1)
+    $border.CornerRadius = New-Object Windows.CornerRadius(4)
 
     $dialog.Content = $border
 
