@@ -472,6 +472,7 @@ Describe "XAML and sync wiring" {
         $generatedNames = @(Get-WinUtilGeneratedControlNames)
         $dynamicStateNames = @(
             "Form",
+            "NakhlaSplash",
             "configs",
             "preferences",
             "runspace",
