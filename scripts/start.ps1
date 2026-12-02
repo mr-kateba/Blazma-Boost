@@ -1,6 +1,6 @@
 <#
 .NOTES
-    Project        : Blazma Boost
+    Project        : Nakhla Boost
     Author         : kateba (https://github.com/mr-kateba)
     GitHub         : https://github.com/mr-kateba/Blazma-Boost
     Based on       : WinUtil by Chris Titus @christitustech (https://github.com/ChrisTitusTech/winutil)
@@ -265,5 +265,5 @@ $sync.logPath = "$logdir\winutil_$dateTime.log"
 $sync.transcriptPath = $sync.logPath
 Start-Transcript -Path $sync.transcriptPath -Append -NoClobber | Out-Null
 
-$Host.UI.RawUI.WindowTitle = "Blazma Boost"
+$Host.UI.RawUI.WindowTitle = "Nakhla Boost"
 Clear-Host

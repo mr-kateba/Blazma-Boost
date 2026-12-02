@@ -1,4 +1,4 @@
-name: Release Blazma Boost
+name: Release Nakhla Boost
 
 permissions:
   contents: write
@@ -59,13 +59,13 @@ jobs:
       - name: Package the download
         shell: pwsh
         run: |
-          Compress-Archive -Path ./winutil.ps1, ./tools/Start-BlazmaBoost.bat -DestinationPath ./BlazmaBoost.zip
+          Compress-Archive -Path ./winutil.ps1, ./tools/Start-NakhlaBoost.bat -DestinationPath ./NakhlaBoost.zip
 
       - name: Create release and upload the files
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ env.VERSION }}
-          name: Blazma Boost ${{ env.VERSION }}
+          name: Nakhla Boost ${{ env.VERSION }}
           body: |
             ## طريقة التشغيل
 
@@ -74,11 +74,13 @@ jobs:
             irm mr-kateba.github.io/win | iex
             ```
 
-            **أو بالتحميل:** نزّل **BlazmaBoost.zip** من الملفات تحت، فك الضغط (كليك يمين ← Extract All)، ثم شغّل **Start-BlazmaBoost.bat**. لو طلع لك "Windows protected your PC" اضغط More info ← Run anyway.
+            Nakhla Boost كانت تسمى Blazma Boost سابقاً، والأمر نفسه ما تغيّر.
+
+            **أو بالتحميل:** نزّل **NakhlaBoost.zip** من الملفات تحت، فك الضغط (كليك يمين ← Extract All)، ثم شغّل **Start-NakhlaBoost.bat**. لو طلع لك "Windows protected your PC" اضغط More info ← Run anyway.
           generate_release_notes: true
           files: |
             ./winutil.ps1
-            ./BlazmaBoost.zip
+            ./NakhlaBoost.zip
           make_latest: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

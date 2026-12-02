@@ -43,7 +43,7 @@ function Show-CustomDialog {
     The Foreground Color for Buttons in dialog window.
 
     .PARAMETER ShadowColor
-    The Color used when creating the Drop-down Shadow effect for dialog window.
+    Kept for compatibility; the dialog no longer draws a shadow.
 
     .PARAMETER LogoColor
     The Color of WinUtil Text found next to WinUtil's Logo inside dialog window.
@@ -64,10 +64,10 @@ function Show-CustomDialog {
     Other styling options are grabbed from '$sync.Form.Resources' global variable.
 
     .EXAMPLE
-    $foregroundColor = New-Object System.Windows.Media.SolidColorBrush("#0088e5")
-    $backgroundColor = New-Object System.Windows.Media.SolidColorBrush("#1e1e1e")
-    $linkForegroundColor = New-Object System.Windows.Media.SolidColorBrush("#0088e5")
-    $linkHoverForegroundColor = New-Object System.Windows.Media.SolidColorBrush("#005289")
+    $foregroundColor = New-Object System.Windows.Media.SolidColorBrush("#F5C518")
+    $backgroundColor = New-Object System.Windows.Media.SolidColorBrush("#141416")
+    $linkForegroundColor = New-Object System.Windows.Media.SolidColorBrush("#F5C518")
+    $linkHoverForegroundColor = New-Object System.Windows.Media.SolidColorBrush("#FFD43B")
     Show-CustomDialog -Title "My Custom Dialog" -Message "This is a custom dialog with a message and an image above." -Width 300 -Height 200 -ForegroundColor $foregroundColor -BackgroundColor $backgroundColor -LinkForegroundColor $linkForegroundColor -LinkHoverForegroundColor $linkHoverForegroundColor
 
     Makes a new Custom Dialog with the title 'My Custom Dialog' and a message 'This is a custom dialog with a message and an image above.', with dimensions of 300 by 200 pixels, with a link foreground (and general foreground) colors of '#0088e5', background color of '#1e1e1e', and Link Color on Hover of '005289', all of which are in Hexadecimal (the '#' Symbol is required by SolidColorBrush Constructor).
@@ -112,21 +112,11 @@ function Show-CustomDialog {
     $dialog.FontFamily = $FontFamily
     $dialog.FontSize = $FontSize
 
-    # Create a Border for the green edge with rounded corners
+    # Flat panel: 1px edge, 4px corners, no shadow
     $border = New-Object Windows.Controls.Border
     $border.BorderBrush = $BorderColor
-    $border.BorderThickness = New-Object Windows.Thickness(1)  # Adjust border thickness as needed
-    $border.CornerRadius = New-Object Windows.CornerRadius(10)  # Adjust the radius for rounded corners
-
-    # Create a drop shadow effect
-    $dropShadow = New-Object Windows.Media.Effects.DropShadowEffect
-    $dropShadow.Color = $shadowColor
-    $dropShadow.Direction = 270
-    $dropShadow.ShadowDepth = 5
-    $dropShadow.BlurRadius = 10
-
-    # Apply drop shadow effect to the border
-    $dialog.Effect = $dropShadow
+    $border.BorderThickness = New-Object Windows.Thickness(1)
+    $border.CornerRadius = New-Object Windows.CornerRadius(4)
 
     $dialog.Content = $border
 
@@ -177,7 +167,7 @@ function Show-CustomDialog {
 
     # Add the product name
     $winutilTextBlock = New-Object Windows.Controls.TextBlock
-    $winutilTextBlock.Text = "Blazma Boost"
+    $winutilTextBlock.Text = "Nakhla Boost"
     $winutilTextBlock.FontSize = $HeaderFontSize
     $winutilTextBlock.Foreground = $LogoColor
     $winutilTextBlock.Margin = New-Object Windows.Thickness(10, 10, 10, 5)  # Add margins around the text block

@@ -389,7 +389,7 @@ function Start-WinUtilUserInterface {
 
     Measure-WinUtilStep -Scope "UI" -Name "build nav logo" -ScriptBlock {
         $NavLogoPanel = $sync["Form"].FindName("NavLogoPanel")
-        # Above the "Blazma Boost" name at the top of the sidebar
+        # Above the "Nakhla Boost" name at the top of the sidebar
         $NavLogoPanel.Children.Insert(0, (Invoke-WinUtilAssets -Type "logo" -Size 48))
     }
 
@@ -435,7 +435,7 @@ function Start-WinUtilUserInterface {
         Invoke-WPFPopup -Action "Hide" -Popups @("Settings")
 
         $authorInfo = @"
-Blazma Boost : <a href="https://github.com/mr-kateba/Blazma-Boost">mr-kateba/Blazma-Boost</a>
+Nakhla Boost : <a href="https://github.com/mr-kateba/Blazma-Boost">mr-kateba/Blazma-Boost</a>
 Author       : <a href="https://github.com/mr-kateba">kateba (@mr-kateba)</a>
 Version      : <a href="https://github.com/mr-kateba/Blazma-Boost/releases/tag/$($sync.version)">$($sync.version)</a>
 Based on     : <a href="https://github.com/ChrisTitusTech/winutil">WinUtil</a> by <a href="https://github.com/ChrisTitusTech">@ChrisTitusTech</a> and contributors
@@ -446,7 +446,7 @@ Based on     : <a href="https://github.com/ChrisTitusTech/winutil">WinUtil</a> b
         Invoke-WPFPopup -Action "Hide" -Popups @("Settings")
         $sync.preferences.language = if ($sync.preferences.language -eq "en") { "ar" } else { "en" }
         Save-WinUtilPreferences
-        Show-WinUtilMessage -Message "Restart Blazma Boost to switch the language." | Out-Null
+        Show-WinUtilMessage -Message "Restart Nakhla Boost to switch the language." | Out-Null
     })
     $sync["DocumentationMenuItem"].Add_Click({
         Invoke-WPFPopup -Action "Hide" -Popups @("Settings")

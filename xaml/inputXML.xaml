@@ -12,9 +12,9 @@
         MinWidth="800"
         MinHeight="600"
         FlowDirection="RightToLeft"
-        Title="Blazma Boost">
+        Title="Nakhla Boost">
     <WindowChrome.WindowChrome>
-        <WindowChrome CaptionHeight="0" CornerRadius="10" UseAeroCaptionButtons="False"/>
+        <WindowChrome CaptionHeight="0" CornerRadius="2" UseAeroCaptionButtons="False"/>
     </WindowChrome.WindowChrome>
     <Window.Resources>
     <Style TargetType="ToolTip">
@@ -58,7 +58,7 @@
                 <ControlTemplate TargetType="{x:Type Thumb}">
                     <Grid Name="Grid">
                         <Rectangle HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Width="Auto" Height="Auto" Fill="Transparent" />
-                        <Border Name="Rectangle1" CornerRadius="5" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Width="Auto" Height="Auto"  Background="{TemplateBinding Background}" />
+                        <Border Name="Rectangle1" CornerRadius="2" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Width="Auto" Height="Auto"  Background="{TemplateBinding Background}" />
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="Tag" Value="Horizontal">
@@ -85,7 +85,7 @@
     <Style x:Key="AppEntryBorderStyle" TargetType="Border">
         <Setter Property="BorderBrush" Value="Gray"/>
         <Setter Property="BorderThickness" Value="{DynamicResource AppEntryBorderThickness}"/>
-        <Setter Property="CornerRadius" Value="5"/>
+        <Setter Property="CornerRadius" Value="2"/>
         <Setter Property="Padding" Value="6,4"/>
         <Setter Property="Width" Value="{DynamicResource AppEntryWidth}"/>
         <Setter Property="VerticalAlignment" Value="Top"/>
@@ -310,7 +310,7 @@
                                         Background="{TemplateBinding Background}"
                                         BorderBrush="{DynamicResource BorderColor}"
                                         BorderThickness="1"
-                                        CornerRadius="4">
+                                        CornerRadius="2">
                                     <ScrollViewer>
                                         <!-- Stretched, so an item's highlight spans the popup rather than just its text -->
                                         <ItemsPresenter HorizontalAlignment="Stretch" Margin="4,2"/>
@@ -367,7 +367,7 @@
                     <ControlTemplate TargetType="ToggleButton">
                         <Border Name="ButtonGlow"
                                 Background="{TemplateBinding Background}"
-                                BorderBrush="{DynamicResource ButtonForegroundColor}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{DynamicResource ButtonBorderThickness}"
                                 CornerRadius="{DynamicResource ButtonCornerRadius}">
                             <Border Name="BackgroundBorder"
@@ -384,22 +384,12 @@
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
                                 <Setter TargetName="BackgroundBorder" Property="Background" Value="{DynamicResource ButtonBackgroundMouseoverColor}"/>
-                                <Setter Property="Effect">
-                                    <Setter.Value>
-                                        <DropShadowEffect Opacity="1" ShadowDepth="5" Color="{DynamicResource CButtonBackgroundMouseoverColor}" Direction="-100" BlurRadius="15"/>
-                                    </Setter.Value>
-                                </Setter>
                                 <Setter Property="Panel.ZIndex" Value="2000"/>
                             </Trigger>
                             <Trigger Property="IsChecked" Value="True">
-                                <Setter Property="BorderBrush" Value="Pink"/>
+                                <Setter Property="BorderBrush" Value="{DynamicResource ToggleButtonOnColor}"/>
                                 <Setter Property="BorderThickness" Value="2"/>
                                 <Setter TargetName="BackgroundBorder" Property="Background" Value="{DynamicResource ButtonBackgroundSelectedColor}"/>
-                                <Setter Property="Effect">
-                                    <Setter.Value>
-                                        <DropShadowEffect Opacity="1" ShadowDepth="2" Color="{DynamicResource CButtonBackgroundMouseoverColor}" Direction="-111" BlurRadius="10"/>
-                                    </Setter.Value>
-                                </Setter>
                             </Trigger>
                             <Trigger Property="IsChecked" Value="False">
                                 <Setter Property="BorderBrush" Value="Transparent"/>
@@ -665,17 +655,18 @@
                 <Setter.Value>
                     <ControlTemplate TargetType="CheckBox">
                         <Grid>
-                            <Border Width="45"
+                            <Border Name="WPFToggleSwitchTrack"
+                                    Width="45"
                                     Height="20"
-                                    Background="#555555"
-                                    CornerRadius="10"
+                                    Background="#3A3A40"
+                                    CornerRadius="2"
                                     Margin="5,0"
                             />
                             <Border Name="WPFToggleSwitchButton"
                                     Width="25"
                                     Height="25"
                                     Background="Black"
-                                    CornerRadius="12.5"
+                                    CornerRadius="2"
                                     HorizontalAlignment="Left"
                             />
                             <ContentPresenter Name="WPFToggleSwitchContent"
@@ -701,7 +692,7 @@
                                 </Trigger.ExitActions>
                                 <Setter TargetName="WPFToggleSwitchButton"
                                         Property="Background"
-                                        Value="#fff9f4f4"
+                                        Value="#F3F3F0"
                                 />
                             </Trigger>
                             <Trigger Property="IsChecked" Value="true">
@@ -720,7 +711,11 @@
                                 </Trigger.ExitActions>
                                 <Setter TargetName="WPFToggleSwitchButton"
                                         Property="Background"
-                                        Value="#ff060600"
+                                        Value="#0B0B0C"
+                                />
+                                <Setter TargetName="WPFToggleSwitchTrack"
+                                        Property="Background"
+                                        Value="#F5C518"
                                 />
                             </Trigger>
                         </ControlTemplate.Triggers>
@@ -740,7 +735,7 @@
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
 
-                        <Border Grid.Column="1" Name="Border" CornerRadius="8"
+                        <Border Grid.Column="1" Name="Border" CornerRadius="4"
                                 BorderThickness="1"
                                 Width="34" Height="17">
                             <Ellipse Name="Ellipse" Fill="{DynamicResource MainForegroundColor}" Stretch="Uniform"
@@ -827,14 +822,9 @@
             <Setter Property="Background" Value="{DynamicResource MainBackgroundColor}"/>
             <Setter Property="BorderBrush" Value="{DynamicResource BorderColor}"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="CornerRadius" Value="4"/>
             <Setter Property="Padding" Value="5"/>
             <Setter Property="Margin" Value="5"/>
-            <Setter Property="Effect">
-                <Setter.Value>
-                    <DropShadowEffect ShadowDepth="5" BlurRadius="5" Opacity="{DynamicResource BorderOpacity}" Color="{DynamicResource CBorderColor}"/>
-                </Setter.Value>
-            </Setter>
         </Style>
 
         <Style TargetType="TextBox">
@@ -857,7 +847,7 @@
                                 <Setter Property="Template">
                                     <Setter.Value>
                                         <ControlTemplate TargetType="ContextMenu">
-                                            <Border Background="{DynamicResource MainBackgroundColor}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="5" Padding="5">
+                                            <Border Background="{DynamicResource MainBackgroundColor}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="2" Padding="5">
                                                 <StackPanel>
                                                     <MenuItem Command="Cut" Header="Cut"/>
                                                     <MenuItem Command="Copy" Header="Copy"/>
@@ -878,15 +868,10 @@
                         <Border Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="5">
+                                CornerRadius="2">
                                 <ScrollViewer Name="PART_ContentHost" />
                         </Border>
                     </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-            <Setter Property="Effect">
-                <Setter.Value>
-                    <DropShadowEffect ShadowDepth="5" BlurRadius="5" Opacity="{DynamicResource BorderOpacity}" Color="{DynamicResource CBorderColor}"/>
                 </Setter.Value>
             </Setter>
         </Style>
@@ -908,15 +893,10 @@
                         <Border Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="5">
+                                CornerRadius="2">
                                 <ScrollViewer Name="PART_ContentHost" />
                         </Border>
                     </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-            <Setter Property="Effect">
-                <Setter.Value>
-                    <DropShadowEffect ShadowDepth="5" BlurRadius="5" Opacity="{DynamicResource BorderOpacity}" Color="{DynamicResource CBorderColor}"/>
                 </Setter.Value>
             </Setter>
         </Style>
@@ -927,10 +907,10 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="ProgressBar">
-                        <Border CornerRadius="4" Background="{DynamicResource MainBackgroundColor}" BorderBrush="{DynamicResource MainForegroundColor}" BorderThickness="1">
+                        <Border CornerRadius="2" Background="{DynamicResource MainBackgroundColor}" BorderBrush="{DynamicResource MainForegroundColor}" BorderThickness="1">
                             <Grid ClipToBounds="True">
-                                <Border Name="PART_Track" CornerRadius="4" Background="Transparent"/>
-                                <Border Name="PART_Indicator" CornerRadius="4" Background="{TemplateBinding Foreground}" HorizontalAlignment="Left"/>
+                                <Border Name="PART_Track" CornerRadius="2" Background="Transparent"/>
+                                <Border Name="PART_Indicator" CornerRadius="2" Background="{TemplateBinding Foreground}" HorizontalAlignment="Left"/>
                             </Grid>
                         </Border>
                         <ControlTemplate.Triggers>
@@ -1047,14 +1027,14 @@
             <ColumnDefinition Width="*"/> <!-- Top bar, tab content and progress -->
         </Grid.ColumnDefinitions>
         <!-- Offline banner -->
-        <Border Name="WPFOfflineBanner" Grid.Row="0" Grid.ColumnSpan="2" Background="#8B0000" Visibility="Collapsed" Padding="6,4">
+        <Border Name="WPFOfflineBanner" Grid.Row="0" Grid.ColumnSpan="2" Background="#C9372C" Visibility="Collapsed" Padding="6,4">
             <TextBlock Text="&#x26A0; وضع عدم الاتصال - لا يوجد اتصال بالإنترنت" Foreground="White" FontWeight="Bold"
                 HorizontalAlignment="Center" FontSize="13" Background="Transparent"/>
         </Border>
         <!-- Update banner -->
-        <Border Name="WPFUpdateBanner" Grid.Row="0" Grid.ColumnSpan="2" Background="#FF6D00" Visibility="Collapsed" Padding="6,4">
+        <Border Name="WPFUpdateBanner" Grid.Row="0" Grid.ColumnSpan="2" Background="#F5C518" Visibility="Collapsed" Padding="6,4">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                <TextBlock Name="WPFUpdateBannerText" Text="يوجد إصدار جديد من Blazma Boost" Foreground="White" FontWeight="Bold"
+                <TextBlock Name="WPFUpdateBannerText" Text="يوجد إصدار جديد من Nakhla Boost" Foreground="#0B0B0C" FontWeight="Bold"
                     VerticalAlignment="Center" FontSize="13" Background="Transparent"/>
                 <Button Name="WPFUpdateBannerButton" Content=" حدّث الحين " Margin="10,0,0,0" Width="Auto" Height="Auto" Padding="8,2"/>
             </StackPanel>
@@ -1327,7 +1307,7 @@
             <!-- Sidebar navigation -->
             <StackPanel Name="NavDockPanel" Orientation="Vertical" VerticalAlignment="Top" Margin="10,10,10,10">
                 <StackPanel Name="NavLogoPanel" Orientation="Vertical" HorizontalAlignment="Center" Background="{DynamicResource MainBackgroundColor}" SnapsToDevicePixels="True" Margin="0,5,0,18">
-                    <TextBlock Text="Blazma Boost" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource LabelboxForegroundColor}" HorizontalAlignment="Center" Margin="0,6,0,0"/>
+                    <TextBlock Text="Nakhla Boost" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource LabelboxForegroundColor}" HorizontalAlignment="Center" Margin="0,6,0,0"/>
                 </StackPanel>
                 <ToggleButton Style="{StaticResource TabToggleButton}" Margin="0,0,0,6" Height="{DynamicResource TabButtonHeight}" Width="{DynamicResource TabButtonWidth}"
                     Background="{DynamicResource ButtonInstallBackgroundColor}" Foreground="white" FontWeight="Bold" Name="WPFTab1BT">
@@ -1490,7 +1470,7 @@
                             </Border>
                         </Grid>
                     </ScrollViewer>
-                    <Border Grid.Row="1" Background="{DynamicResource MainBackgroundColor}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="5" HorizontalAlignment="Stretch" Padding="10">
+                    <Border Grid.Row="1" Background="{DynamicResource MainBackgroundColor}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="2" HorizontalAlignment="Stretch" Padding="10">
                         <WrapPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Column="0">
                             <Button Name="WPFTweaksbutton" Content="تطبيق التحسينات" Margin="5" Width="{DynamicResource ButtonWidth}" Height="{DynamicResource ButtonHeight}"/>
                             <Button Name="WPFUndoall" Content="التراجع عن المحدد" Margin="5" Width="{DynamicResource ButtonWidth}" Height="{DynamicResource ButtonHeight}"/>
@@ -1884,7 +1864,7 @@
                                     <Setter Property="Background" Value="{DynamicResource MainBackgroundColor}"/>
                                     <Setter Property="BorderBrush" Value="{DynamicResource BorderColor}"/>
                                     <Setter Property="BorderThickness" Value="1"/>
-                                    <Setter Property="CornerRadius" Value="5"/>
+                                    <Setter Property="CornerRadius" Value="2"/>
                                     <Setter Property="Padding" Value="16"/>
                                 </Style>
                                 <Style x:Key="Win11FormPanel" TargetType="Border" BasedOn="{StaticResource Win11InfoPanel}">
@@ -2287,7 +2267,7 @@
                         </Grid>
                     </ScrollViewer>
 
-                    <Border Grid.Row="1" Background="{DynamicResource MainBackgroundColor}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="5" HorizontalAlignment="Stretch" Padding="10">
+                    <Border Grid.Row="1" Background="{DynamicResource MainBackgroundColor}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="2" HorizontalAlignment="Stretch" Padding="10">
                         <WrapPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
                             <Button Name="WPFBackToTweaks" Content="الرجوع للتحسينات" Margin="5" Width="{DynamicResource ButtonWidth}" Height="{DynamicResource ButtonHeight}"/>
                             <Button Name="WPFInstallSelectedAppx" Content="تثبيت المحدد" Margin="5" Width="{DynamicResource ButtonWidth}" Height="{DynamicResource ButtonHeight}"/>
@@ -2359,7 +2339,7 @@
                             </Border>
                         </Grid>
                     </ScrollViewer>
-                    <Border Grid.Row="1" Background="{DynamicResource MainBackgroundColor}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="5" HorizontalAlignment="Stretch" Padding="10">
+                    <Border Grid.Row="1" Background="{DynamicResource MainBackgroundColor}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="2" HorizontalAlignment="Stretch" Padding="10">
                         <WrapPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
                             <Button Name="WPFGamingTweaksButton" Content="تطبيق التحسينات" Margin="5" Width="{DynamicResource ButtonWidth}" Height="{DynamicResource ButtonHeight}"/>
                             <Button Name="WPFGamingUndoButton" Content="التراجع عن المحدد" Margin="5" Width="{DynamicResource ButtonWidth}" Height="{DynamicResource ButtonHeight}"/>
@@ -2425,7 +2405,7 @@
                             </Border>
                         </Grid>
                     </ScrollViewer>
-                    <Border Grid.Row="1" Background="{DynamicResource MainBackgroundColor}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="5" HorizontalAlignment="Stretch" Padding="10">
+                    <Border Grid.Row="1" Background="{DynamicResource MainBackgroundColor}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="2" HorizontalAlignment="Stretch" Padding="10">
                         <WrapPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
                             <Button Name="WPFSpecsRefresh" Content="تحديث المواصفات" Margin="5" Width="{DynamicResource ButtonWidth}" Height="{DynamicResource ButtonHeight}"/>
                             <Button Name="WPFSpecsCopy" Content="نسخ المواصفات" Margin="5" Width="{DynamicResource ButtonWidth}" Height="{DynamicResource ButtonHeight}"

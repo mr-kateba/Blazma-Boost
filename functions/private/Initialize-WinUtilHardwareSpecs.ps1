@@ -29,21 +29,21 @@ function Initialize-WinUtilHardwareSpecs {
         # The driver check goes online, so it reports after the specs are already on screen
         $gpu = $Specs.PrimaryGpu
         $vendor = switch -Regex ([string]$gpu.Name) { 'NVIDIA' { "NVIDIA"; break } 'AMD|Radeon' { "AMD"; break } 'Intel' { "Intel"; break } default { "" } }
-        $color = "#FFC83D"
+        $color = "#FF9F1A"
         try {
             $status = Get-WinUtilGpuDriverStatus -Name $gpu.Name -DriverVersion $gpu.DriverVersion -DriverDate $gpu.DriverDate -IsNotebook:$Specs.IsNotebook
             switch ($status.Status) {
                 "UpToDate" {
                     $text = (Get-WinUtilText -Key "DriverUpToDate" -Default "Your driver is up to date ({0}).") -f $status.Installed
-                    $color = "#4CAF50"
+                    $color = "#4CC38A"
                 }
                 "UpdateAvailable" {
                     $text = (Get-WinUtilText -Key "DriverUpdateAvailable" -Default "A driver update is available: {1} (you have {0}).") -f $status.Installed, $status.Latest
-                    $color = "#FF6D00"
+                    $color = "#FF9F1A"
                 }
                 "Old" {
                     $text = (Get-WinUtilText -Key "DriverOld" -Default "Your driver is {0} days old, a newer one is probably available. Automatic checking is only available for NVIDIA cards.") -f $status.AgeDays
-                    $color = "#FF6D00"
+                    $color = "#FF9F1A"
                 }
                 "Current" {
                     $text = (Get-WinUtilText -Key "DriverCurrent" -Default "Your driver is {0} days old. Automatic checking is only available for NVIDIA cards, use the button to make sure.") -f $status.AgeDays

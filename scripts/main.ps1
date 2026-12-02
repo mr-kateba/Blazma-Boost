@@ -5,7 +5,7 @@ Write-Host @'
  | |_) | | (_| |/ /| | | | | | (_| |    | |_) | (_) | (_) \__ \ |_
  |____/|_|\__,_/___|_| |_| |_|\__,_|    |____/ \___/ \___/|___/\__|
 
-=====  Blazma Boost - Arabic Windows Toolbox for Gamers  =====
+=====  Nakhla Boost - Arabic Windows Toolbox for Gamers  =====
 =====        Based on WinUtil by Chris Titus Tech        =====
 '@
 
