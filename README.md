@@ -23,7 +23,7 @@
 افتح **PowerShell كمسؤول** (كليك يمين على زر ابدأ ← **Terminal (Admin)**) والصق:
 
 ```powershell
-irm mr-kateba.github.io/win | iex
+irm mr-kateba.github.io/boost | iex
 ```
 
 لو ما اشتغل الرابط القصير:
@@ -37,7 +37,7 @@ irm https://github.com/mr-kateba/Blazma-Boost/releases/latest/download/winutil.p
 تحسينات الألعاب مباشرة بدون واجهة:
 
 ```powershell
-& ([ScriptBlock]::Create((irm mr-kateba.github.io/win))) -Preset Gaming
+& ([ScriptBlock]::Create((irm mr-kateba.github.io/boost))) -Preset Gaming
 ```
 
 ## وش فيه؟
@@ -83,4 +83,4 @@ MIT — راجع [LICENSE](LICENSE). تطوير **kateba** ([@mr-kateba](https:/
 
 ---
 
-**English:** Nakhla Boost (formerly Blazma Boost) is an Arabic-first Windows toolbox for gamers, based on [WinUtil](https://github.com/ChrisTitusTech/winutil) by Chris Titus Tech (MIT). Run `irm mr-kateba.github.io/win | iex` in an administrator PowerShell, or download `NakhlaBoost.zip` from the [latest release](https://github.com/mr-kateba/Blazma-Boost/releases/latest). Build with `./Compile.ps1`, test with `Invoke-Pester pester`.
+**English:** Nakhla Boost (formerly Blazma Boost) is an Arabic-first Windows toolbox for gamers, based on [WinUtil](https://github.com/ChrisTitusTech/winutil) by Chris Titus Tech (MIT). Run `irm mr-kateba.github.io/boost | iex` in an administrator PowerShell, or download `NakhlaBoost.zip` from the [latest release](https://github.com/mr-kateba/Blazma-Boost/releases/latest). Build with `./Compile.ps1`, test with `Invoke-Pester pester`.
