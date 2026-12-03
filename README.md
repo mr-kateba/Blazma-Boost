@@ -54,9 +54,9 @@ irm https://github.com/mr-kateba/Blazma-Boost/releases/latest/download/winutil.p
 
 | التثبيت | التحسينات |
 | --- | --- |
-| ![التثبيت](docs/screenshots/install_ar.png) | ![التحسينات](docs/screenshots/tweaks_ar.png) |
+| ![التثبيت](docs-ar/screenshots/install_ar.png) | ![التحسينات](docs-ar/screenshots/tweaks_ar.png) |
 | **الإعدادات والميزات** | **التحديثات** |
-| ![الإعدادات والميزات](docs/screenshots/features_ar.png) | ![التحديثات](docs/screenshots/updates_ar.png) |
+| ![الإعدادات والميزات](docs-ar/screenshots/features_ar.png) | ![التحديثات](docs-ar/screenshots/updates_ar.png) |
 
 ## الخصوصية
 
