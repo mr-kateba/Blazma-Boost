@@ -50,6 +50,14 @@ irm https://github.com/mr-kateba/Blazma-Boost/releases/latest/download/winutil.p
 - **تحسينات ويندوز** قابلة للتراجع، وإدارة التحديثات، وإصلاح مشاكل النظام.
 - يتحدّث لحاله: يعطيك تنبيه لما ينزل إصدار جديد.
 
+## لقطات
+
+| التثبيت | التحسينات |
+| --- | --- |
+| ![التثبيت](docs-ar/screenshots/install_ar.png) | ![التحسينات](docs-ar/screenshots/tweaks_ar.png) |
+| **الإعدادات والميزات** | **التحديثات** |
+| ![الإعدادات والميزات](docs-ar/screenshots/features_ar.png) | ![التحديثات](docs-ar/screenshots/updates_ar.png) |
+
 ## الخصوصية
 
 البرنامج ما يرسل أي بيانات عنك. يتصل بالإنترنت فقط عشان: يشيّك على آخر إصدار من GitHub، وينزّل البرامج اللي تختارها، ويتحقق من تعريف كرت الشاشة لما تطلب.
