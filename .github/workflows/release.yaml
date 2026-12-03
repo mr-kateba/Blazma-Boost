@@ -61,23 +61,21 @@ jobs:
         run: |
           Compress-Archive -Path ./winutil.ps1, ./tools/Start-NakhlaBoost.bat -DestinationPath ./NakhlaBoost.zip
 
+      # Release text: what changed (Arabic, from docs-ar/release-notes.md) and how to run it.
+      - name: Write the release text
+        shell: pwsh
+        run: |
+          $how = Get-Content ./docs-ar/release-howto.md -Raw
+          $new = Get-Content ./docs-ar/release-notes.md -Raw
+          Set-Content ./release-body.md -Value ($new.TrimEnd() + "`n`n" + $how) -Encoding utf8
+
       - name: Create release and upload the files
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ env.VERSION }}
           name: Nakhla Boost ${{ env.VERSION }}
-          body: |
-            ## طريقة التشغيل
-
-            **بأمر واحد:** افتح PowerShell كمسؤول والصق:
-            ```powershell
-            irm mr-kateba.github.io/boost | iex
-            ```
-
-            Nakhla Boost كانت تسمى Blazma Boost سابقاً، والأمر القديم `irm mr-kateba.github.io/win | iex` ما زال يشتغل.
-
-            **أو بالتحميل:** نزّل **NakhlaBoost.zip** من الملفات تحت، فك الضغط (كليك يمين ← Extract All)، ثم شغّل **Start-NakhlaBoost.bat**. لو طلع لك "Windows protected your PC" اضغط More info ← Run anyway.
-          generate_release_notes: true
+          body_path: ./release-body.md
+          generate_release_notes: false
           files: |
             ./winutil.ps1
             ./NakhlaBoost.zip
